@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhanunjay D — Procurement Leader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #2563eb;
+      --blue-light: #3b82f6;
+      --bg: #eef0f5;
+      --card-bg: #ffffff;
+      --text-dark: #1a1a2e;
+      --text-gray: #6b7280;
+      --accent: #2563eb;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 72px;
+      background: rgba(238, 240, 245, 0.85);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      letter-spacing: -1px;
+    }
+    .logo span { color: var(--blue); }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-gray);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a.active,
+    .nav-links a:hover { color: var(--blue); }
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 2px;
+      background: var(--blue);
+      border-radius: 2px;
+    }
+
+    .btn-talk {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+    }
+    .btn-talk:hover { background: #1d4ed8; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 380px 1fr 320px;
+      align-items: center;
+      padding: 72px 48px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* background glow blob */
+    #home::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(219,234,254,0.6) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* decorative spheres */
+    .sphere {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.9), rgba(180,190,210,0.5));
+      box-shadow: inset -4px -4px 12px rgba(0,0,0,0.15), 4px 4px 12px rgba(0,0,0,0.1);
+      pointer-events: none;
+    }
+    .sphere-1 { width: 52px; height: 52px; top: 28%; left: 30%; }
+    .sphere-2 { width: 34px; height: 34px; top: 68%; left: 18%; }
+
+    /* LEFT */
+    .hero-left { position: relative; z-index: 2; padding-top: 40px; }
+
+    .hero-left .greeting {
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--text-dark);
+      margin-bottom: 2px;
+    }
+
+    .hero-left .name {
+      font-size: 4.8rem;
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1;
+      color: var(--text-dark);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-left .bio {
+      font-size: 0.9rem;
+      color: var(--text-gray);
+      line-height: 1.65;
+      max-width: 320px;
+      margin-bottom: 48px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .email-tag {
+      display: inline-flex;
+      align-items: center;
+      background: #fff;
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: 0.82rem;
+      color: var(--text-dark);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      width: fit-content;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: transform 0.15s;
+    }
+    .social-icons a:hover { transform: scale(1.1); }
+    .social-icons .ic-mail { background: var(--blue); color: #fff; }
+    .social-icons .ic-linkedin { background: #fff; color: #0a66c2; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .social-icons .ic-phone { background: #fff; color: #16a34a; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+    /* CENTER — photo */
+    .hero-center {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      height: calc(100vh - 72px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .photo-wrap {
+      position: relative;
+      width: 380px;
+      height: 520px;
+    }
+
+    /* soft glow blob */
+    .photo-glow {
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 340px; height: 460px;
+      background: radial-gradient(ellipse at 50% 60%, rgba(191,219,254,0.75) 0%, transparent 70%);
+      border-radius: 50% 50% 0 0 / 45% 45% 0 0;
+      pointer-events: none;
+    }
+
+    .photo-img {
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 500px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 170px 170px 0 0;
+      filter: drop-shadow(0 8px 28px rgba(37,99,235,0.18));
+    }
+
+    /* floating availability badge */
+    .photo-badge {
+      position: absolute;
+      bottom: 16px;
+      right: -10px;
+      background: #fff;
+      border-radius: 40px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+      white-space: nowrap;
+      z-index: 2;
+    }
+    .photo-badge .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      flex-shrink: 0;
+    }
+    .photo-badge span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    /* RIGHT — expertise cards */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .exp-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .exp-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+
+    .card-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .card-icon.blue { background: #dbeafe; }
+    .card-icon.green { background: #dcfce7; }
+    .card-icon.purple { background: #ede9fe; }
+
+    .card-text strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .card-text span {
+      font-size: 0.75rem;
+      color: var(--text-gray);
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 100px 80px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 48px;
+      letter-spacing: -1px;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: #fff; }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--blue), #bfdbfe);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+      padding: 24px 28px;
+      background: var(--bg);
+      border-radius: 16px;
+      border-left: 3px solid transparent;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .timeline-item:hover {
+      border-color: var(--blue);
+      box-shadow: 0 4px 16px rgba(37,99,235,0.08);
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -36px;
+      top: 28px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--blue);
+    }
+
+    .timeline-item .role {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .timeline-item .company {
+      font-size: 0.88rem;
+      color: var(--blue);
+      font-weight: 600;
+      margin: 4px 0;
+    }
+    .timeline-item .meta {
+      font-size: 0.8rem;
+      color: var(--text-gray);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #dbeafe;
+      color: var(--blue);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    /* ── SKILLS ── */
+    #skills {
+      background: var(--bg);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .skill-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .skill-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+
+    .skill-card .sk-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+    .skill-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .skill-card p {
+      font-size: 0.82rem;
+      color: var(--text-gray);
+      line-height: 1.6;
+    }
+
+    .skill-bar-list { display: flex; flex-direction: column; gap: 18px; }
+    .skill-bar { }
+    .skill-bar .label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .skill-bar .bar-bg {
+      background: #e5e7eb;
+      border-radius: 8px;
+      height: 8px;
+      overflow: hidden;
+    }
+    .skill-bar .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), #60a5fa);
+      border-radius: 8px;
+      transition: width 1s ease;
+    }
+
+    /* ── EDUCATION ── */
+    #about { background: #fff; }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .edu-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: box-shadow 0.2s;
+    }
+    .edu-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+
+    .edu-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .edu-info strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .edu-info .deg {
+      font-size: 0.82rem;
+      color: var(--blue);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .edu-info .yr {
+      font-size: 0.78rem;
+      color: var(--text-gray);
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      text-align: center;
+      padding: 100px 80px;
+    }
+
+    #contact .section-label { color: #93c5fd; }
+    #contact .section-title { color: #fff; margin-bottom: 16px; }
+    #contact p { color: #bfdbfe; font-size: 1rem; margin-bottom: 40px; }
+
+    .contact-cards {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 220px;
+      transition: background 0.2s;
+    }
+    .contact-card:hover { background: rgba(255,255,255,0.18); }
+    .contact-card i { font-size: 1.4rem; color: #93c5fd; }
+    .contact-card .cc-text strong { display: block; font-size: 0.78rem; color: #93c5fd; }
+    .contact-card .cc-text span { font-size: 0.88rem; font-weight: 600; }
+
+    .btn-contact {
+      display: inline-block;
+      background: #fff;
+      color: var(--blue);
+      padding: 14px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-contact:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111827;
+      color: #6b7280;
+      text-align: center;
+      padding: 24px;
+      font-size: 0.8rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      #home { grid-template-columns: 320px 1fr 280px; padding: 72px 32px 0; }
+      .hero-left .name { font-size: 3.8rem; }
+    }
+
+    @media (max-width: 900px) {
+      #home {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        min-height: auto;
+        padding: 100px 24px 48px;
+        gap: 40px;
+      }
+      .hero-center { height: 380px; }
+      .photo-wrap { width: 280px; height: 360px; }
+      .photo-circle-bg { width: 240px; height: 320px; }
+      .photo-img { width: 240px; height: 340px; }
+      .hero-right { flex-direction: row; flex-wrap: wrap; padding-top: 0; }
+      .exp-card { flex: 1; min-width: 180px; }
+      section { padding: 64px 24px; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+      nav { padding: 0 24px; }
+      .nav-links { gap: 24px; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-left .name { font-size: 3rem; }
+      .skills-grid { grid-template-columns: 1fr; }
+      nav { padding: 0 16px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <div class="logo">DJ<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About me</a></li>
+  </ul>
+  <a href="#contact" class="btn-talk">Let's Talk</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="home">
+  <div class="sphere sphere-1"></div>
+  <div class="sphere sphere-2"></div>
+
+  <!-- LEFT -->
+  <div class="hero-left">
+    <p class="greeting">Hello, I'm</p>
+    <h1 class="name">DHANUNJAY</h1>
+    <p class="bio">
+      Procurement leader with 12+ years of experience in strategic sourcing,
+      vendor management, SAP procurement, and operations across leading
+      organisations in Hyderabad. Currently driving procurement excellence
+      at CBRE Global Workplace Solutions.
+    </p>
+    <div class="contact-row">
+      <span class="email-tag">&#9993;&nbsp; dhanunjay@cbre.com</span>
+      <div class="social-icons">
+        <a href="#contact" class="ic-mail" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/dhanunjay-d" target="_blank" class="ic-linkedin" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="tel:+919XXXXXXXXX" class="ic-phone" title="Phone"><i class="fas fa-phone"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTER — photo -->
+  <div class="hero-center">
+    <div class="photo-wrap">
+      <div class="photo-glow"></div>
+      <img class="photo-img" src="profile.png" alt="Dhanunjay D" />
+    </div>
+  </div>
+
+  <!-- RIGHT — expertise cards -->
+  <div class="hero-right">
+    <div class="exp-card">
+      <div class="card-icon blue">🏢</div>
+      <div class="card-text">
+        <strong>Procurement Leader</strong>
+        <span>CBRE GWS · Current</span>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="card-icon green">⚙️</div>
+      <div class="card-text">
+        <strong>SAP Procurement</strong>
+        <span>ERP & P2P Expert</span>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="card-icon purple">📦</div>
+      <div class="card-text">
+        <strong>Vendor Management</strong>
+        <span>Strategic Sourcing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <p class="section-label">Career Journey</p>
+  <h2 class="section-title">Work Experience</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="role">Deputy Manager Procurement</div>
+      <div class="company">CBRE Global Workplace Solutions (GWS)</div>
+      <div class="meta">
+        <span>Aug 2024 – Present &nbsp;·&nbsp; 1 yr 10 mos</span>
+        <span>📍 Hyderabad, Telangana, India · On-site</span>
+        <span class="meta-badge">Full-time</span>
+        <span class="meta-badge">Current</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="role">Deputy Manager Procurement</div>
+      <div class="company">GAR Corporation Pvt. Ltd.</div>
+      <div class="meta">
+        <span>Mar 2021 – Nov 2024 &nbsp;·&nbsp; 3 yrs 9 mos</span>
+        <span>📍 Hyderabad, Telangana, India</span>
+        <span class="meta-badge">Full-time</span>
+        <span class="meta-badge">SAP Procurement</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="role">Procurement Executive</div>
+      <div class="company">K Raheja Corp</div>
+      <div class="meta">
+        <span>May 2019 – Mar 2021 &nbsp;·&nbsp; 1 yr 11 mos</span>
+        <span>📍 Hyderabad, Telangana, India</span>
+        <span class="meta-badge">Full-time</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="role">Incharge Operations</div>
+      <div class="company">TOUCHDOWN LOGISTICS INDIA PRIVATE LIMITED</div>
+      <div class="meta">
+        <span>Jul 2017 – Jul 2018 &nbsp;·&nbsp; 1 yr 1 mo</span>
+        <span>📍 Hyderabad, Telangana, India</span>
+        <span class="meta-badge">Full-time</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="role">Purchase Engineer</div>
+      <div class="company">WINDSON POWER AND CONTROL SYSTEMS PRIVATE LIMITED</div>
+      <div class="meta">
+        <span>Sep 2012 – Jun 2017 &nbsp;·&nbsp; 4 yrs 10 mos</span>
+        <span>📍 Secunderabad, Telangana, India</span>
+        <span class="meta-badge">Full-time</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <p class="section-label">What I Do</p>
+  <h2 class="section-title">Core Competencies</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="sk-icon">🛒</div>
+      <h3>Strategic Procurement</h3>
+      <p>End-to-end procurement lifecycle management, category sourcing, and cost optimisation across multiple industry verticals.</p>
+    </div>
+    <div class="skill-card">
+      <div class="sk-icon">💻</div>
+      <h3>SAP Procurement</h3>
+      <p>Hands-on expertise in SAP MM/SRM modules, purchase-to-pay (P2P) workflows, and ERP-driven procurement automation.</p>
+    </div>
+    <div class="skill-card">
+      <div class="sk-icon">🤝</div>
+      <h3>Vendor Management</h3>
+      <p>Building strategic supplier relationships, conducting vendor evaluations, and driving performance-based partnerships.</p>
+    </div>
+    <div class="skill-card">
+      <div class="sk-icon">📊</div>
+      <h3>Contract Negotiation</h3>
+      <p>Drafting, reviewing, and negotiating commercial contracts to achieve best-value outcomes while managing risk.</p>
+    </div>
+    <div class="skill-card">
+      <div class="sk-icon">⚡</div>
+      <h3>Electrical Engineering</h3>
+      <p>Strong technical foundation in electrical and electronics engineering — ideal for procurement in power, MEP, and facility domains.</p>
+    </div>
+    <div class="skill-card">
+      <div class="sk-icon">🏗️</div>
+      <h3>Operations Management</h3>
+      <p>Logistics and operational oversight with a focus on process efficiency, compliance, and cross-functional coordination.</p>
+    </div>
+  </div>
+
+  <div style="max-width:600px;">
+    <p class="section-label" style="margin-bottom:24px;">Proficiency</p>
+    <div class="skill-bar-list">
+      <div class="skill-bar">
+        <div class="label"><span>Strategic Procurement</span><span>95%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:95%"></div></div>
+      </div>
+      <div class="skill-bar">
+        <div class="label"><span>SAP Procurement (MM/SRM)</span><span>88%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:88%"></div></div>
+      </div>
+      <div class="skill-bar">
+        <div class="label"><span>Vendor & Contract Management</span><span>92%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:92%"></div></div>
+      </div>
+      <div class="skill-bar">
+        <div class="label"><span>Operations Management</span><span>82%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:82%"></div></div>
+      </div>
+      <div class="skill-bar">
+        <div class="label"><span>Electrical Engineering (Technical Procurement)</span><span>85%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT / EDUCATION ── -->
+<section id="about">
+  <p class="section-label">Background</p>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-grid">
+
+    <div class="edu-card">
+      <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+      <div class="edu-info">
+        <strong>Adam's Engineering College</strong>
+        <div class="deg">B.E. — Electrical and Electronics Engineering</div>
+        <div class="yr">2007 – 2010</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon"><i class="fas fa-school"></i></div>
+      <div class="edu-info">
+        <strong>AANM &amp; VVRSR Polytechnic College</strong>
+        <div class="deg">D.EEE — Electrical and Electronics Engineering</div>
+        <div class="yr">2004 – 2006 &nbsp;·&nbsp; Diploma</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon"><i class="fas fa-book"></i></div>
+      <div class="edu-info">
+        <strong>APSEB Government Jr. College</strong>
+        <div class="deg">Intermediate — Vocational (Electrical Wiring &amp; Servicing)</div>
+        <div class="yr">2001 – 2003</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon"><i class="fas fa-certificate"></i></div>
+      <div class="edu-info">
+        <strong>ZPPS School</strong>
+        <div class="deg">SSC — High School/Secondary Certificate Programs</div>
+        <div class="yr">1996 – 2001</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <p class="section-label">Get In Touch</p>
+  <h2 class="section-title">Let's Work Together</h2>
+  <p>Open to new opportunities, collaborations, and professional conversations.<br/>Feel free to reach out — I'd love to connect.</p>
+  <div class="contact-cards">
+    <div class="contact-card">
+      <i class="fab fa-linkedin"></i>
+      <div class="cc-text">
+        <strong>LinkedIn</strong>
+        <span>Dhanunjay D</span>
+      </div>
+    </div>
+    <div class="contact-card">
+      <i class="fas fa-map-marker-alt"></i>
+      <div class="cc-text">
+        <strong>Location</strong>
+        <span>Hyderabad, Telangana, India</span>
+      </div>
+    </div>
+    <div class="contact-card">
+      <i class="fas fa-briefcase"></i>
+      <div class="cc-text">
+        <strong>Current Role</strong>
+        <span>Deputy Manager — CBRE GWS</span>
+      </div>
+    </div>
+  </div>
+  <a href="https://www.linkedin.com/in/dhanunjay-d" target="_blank" class="btn-contact">
+    <i class="fab fa-linkedin"></i>&nbsp; Connect on LinkedIn
+  </a>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2026 Dhanunjay D &nbsp;·&nbsp; Deputy Manager Procurement &nbsp;·&nbsp; Hyderabad, India</p>
+</footer>
+
+<script>
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Animate skill bars on scroll
+  const bars = document.querySelectorAll('.bar-fill');
+  const barObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.width = entry.target.style.width; // trigger reflow
+      }
+    });
+  }, { threshold: 0.5 });
+  bars.forEach(b => barObserver.observe(b));
+</script>
+</body>
+</html>
